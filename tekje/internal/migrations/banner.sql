@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS banner(
+    id SERIAL PRIMARY KEY,
+    type VARCHAR(255) NOT NULL,
+    media_url VARCHAR(255) NOT NULL,
+    link VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ DEFAULT NULL
+)
