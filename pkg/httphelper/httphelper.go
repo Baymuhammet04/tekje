@@ -6,11 +6,12 @@ import (
 	"net/http"
 	"strings"
 
+	errlst "github.com/Baymuhammet04/tekje/pkg/errors"
+	"github.com/Baymuhammet04/tekje/pkg/logger"
 	"github.com/go-playground/validator/v10"
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
-	"github.com/tekje-io/tekje/pkg/errlst"
-	"github.com/tekje-io/tekje/pkg/logger"
+
 	"go.uber.org/zap"
 
 	"github.com/jackc/pgx/v5"

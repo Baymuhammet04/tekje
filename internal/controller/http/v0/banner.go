@@ -31,11 +31,20 @@ func NewBannerController(uc usecase.BannerUC) *bannerController {
 	return &bannerController{uc: uc}
 }
 
+// CreateBanner godoc
+// @Summary 		Create a new banner
+// @Description 	Creates a new banner with the provided details
+// @Tags 			banners
+// @Accept 			json
+// @Produce 		json
+// @Param 			banner 	body 		request.CreateBannerRequest 	true 	"Banner details"
+// @Success 		200
+// @Router 			/banners [post]
 func (h *bannerController) CreateBanner(c *fiber.Ctx) error {
 	var req request.CreateBannerRequest
 	err := c.BodyParser(&req)
 	if err != nil {
-		return c.Status(400).JSON(httphelper.BadRequest(err.Error()))
+		return httphelper.WriteJSONError(c, httphelper.BadRequest(err.Error()))
 	}
 
 	banner := domain.Banner{
@@ -46,8 +55,7 @@ func (h *bannerController) CreateBanner(c *fiber.Ctx) error {
 
 	_, err = h.uc.Create(c.Context(), banner)
 	if err != nil {
-		log.Printf("h.uc.Create: %v", err)
-		return c.SendStatus(fiber.StatusInternalServerError)
+		return httphelper.WriteJSONError(c, err)
 	}
 
 	return c.SendStatus(fiber.StatusOK)
@@ -57,7 +65,7 @@ func (h *bannerController) UpdateBanner(c *fiber.Ctx) error {
 	bannerIDStr := c.Params("banner_id")
 	bannerID, err := strconv.Atoi(bannerIDStr)
 	if err != nil {
-		return c.Status(400).JSON(httphelper.BadRequest(err.Error()))
+		return httphelper.WriteJSONError(c, httphelper.BadRequest(err.Error()))
 	}
 
 	var req request.CreateBannerRequest
